@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { LandingPage } from "./components/LandingPage";
 import { AuthPage } from "./components/AuthPage";
-import { Dashboard } from "./components/Dashboard";
+import { TableSelection } from "./components/TableSelection";
+import { VTTGame } from "./components/VTTGame";
 
-type Page = 'landing' | 'login' | 'register' | 'dashboard';
+type Page = 'landing' | 'login' | 'register' | 'table-selection' | 'vtt-game';
 
 interface User {
   name: string;
@@ -13,9 +14,13 @@ interface User {
 export default function App() {
   const [currentPage, setCurrentPage] = useState<Page>('landing');
   const [user, setUser] = useState<User | null>(null);
+  const [selectedTableId, setSelectedTableId] = useState<string>('');
 
-  const handleNavigate = (page: Page) => {
+  const handleNavigate = (page: Page, tableId?: string) => {
     setCurrentPage(page);
+    if (tableId) {
+      setSelectedTableId(tableId);
+    }
   };
 
   const handleLogin = (userData: User) => {
@@ -34,9 +39,15 @@ export default function App() {
       case 'login':
       case 'register':
         return <AuthPage onNavigate={handleNavigate} onLogin={handleLogin} />;
-      case 'dashboard':
+      case 'table-selection':
         return user ? (
-          <Dashboard user={user} onNavigate={handleNavigate} onLogout={handleLogout} />
+          <TableSelection user={user} onNavigate={handleNavigate} onLogout={handleLogout} />
+        ) : (
+          <LandingPage onNavigate={handleNavigate} />
+        );
+      case 'vtt-game':
+        return user && selectedTableId ? (
+          <VTTGame user={user} tableId={selectedTableId} onNavigate={handleNavigate} />
         ) : (
           <LandingPage onNavigate={handleNavigate} />
         );

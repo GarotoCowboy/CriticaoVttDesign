@@ -26,7 +26,7 @@ export function AuthPage({ onNavigate, onLogin }: AuthPageProps) {
       name: email.split('@')[0],
       email: email
     });
-    onNavigate('dashboard');
+    onNavigate('table-selection');
   };
   
   const handleRegister = (e: React.FormEvent<HTMLFormElement>) => {
@@ -40,7 +40,7 @@ export function AuthPage({ onNavigate, onLogin }: AuthPageProps) {
       name: name,
       email: email
     });
-    onNavigate('dashboard');
+    onNavigate('table-selection');
   };
 
   return (
@@ -289,7 +289,7 @@ export function AuthPage({ onNavigate, onLogin }: AuthPageProps) {
                   name: "Usuário Google",
                   email: "usuario@gmail.com"
                 });
-                onNavigate('dashboard');
+                onNavigate('table-selection');
               }}
             >
               <svg className="w-4 h-4 mr-2" viewBox="0 0 24 24">
@@ -309,7 +309,7 @@ export function AuthPage({ onNavigate, onLogin }: AuthPageProps) {
                   name: "Usuário Facebook",
                   email: "usuario@facebook.com"
                 });
-                onNavigate('dashboard');
+                onNavigate('table-selection');
               }}
             >
               <svg className="w-4 h-4 mr-2" fill="#1877F2" viewBox="0 0 24 24">
